@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<style>
+  .apk-download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #007bff;
+    color: #ffffff;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-decoration: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .apk-download-btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 123, 255, 0.4);
+  }
+
+  .apk-download-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+</style>
+</head>
+<body>
+
+  <!-- ഡൗൺലോഡ് ബട്ടൺ -->
+  <a href="https://github.com/binukallara/Savidya/releases/latest/download/SavidyaTV.apk" 
+     class="apk-download-btn" 
+     download="SavidyaTV.apk">
+    <!-- ഡൗൺലോഡ് ഐക്കൺ -->
+    <svg viewBox="0 0 24 24">
+      <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+    </svg>
+    Download Savidya TV APK
+  </a>
+
+</body>
+</html>
