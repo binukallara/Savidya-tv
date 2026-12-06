@@ -1,49 +1,392 @@
 <!DOCTYPE html>
 <html lang="ml">
 <head>
-<meta charset="UTF-8">
-<style>
-  .apk-download-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background-color: #007bff;
-    color: #ffffff;
-    padding: 14px 28px;
-    font-size: 16px;
-    font-weight: 600;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    text-decoration: none;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
-    transition: all 0.3s ease;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savidya TV APK ഡൗൺലോഡ് ചെയ്യുക</title>
+  <!-- മലയാളം ഫോണ്ടിനായി Google Fonts (Noto Sans Malayalam) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #091338 0%, #10205c 50%, #07102e 100%);
+      --btn-green: #229a3b;
+      --btn-green-hover: #1b7e2f;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --text-main: #ffffff;
+      --text-muted: #cbd5e1;
+      --accent-blue: #38bdf8;
+    }
 
-  .apk-download-btn:hover {
-    background-color: #0056b3;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(0, 123, 255, 0.4);
-  }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  .apk-download-btn svg {
-    width: 20px;
-    height: 20px;
-    fill: currentColor;
-  }
-</style>
+    body {
+      font-family: 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* ഹെഡർ */
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ഹീറോ & ഗ്രാഫിക്സ് സെക്ഷൻ */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr 1fr;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 44px;
+    }
+
+    .graphic-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+      text-align: center;
+    }
+
+    .graphic-label {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+    }
+
+    /* വലിയ ഡൗൺലോഡ് ബട്ടൺ ഭാഗം */
+    .download-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .mega-download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background: linear-gradient(180deg, #2cb347 0%, var(--btn-green) 100%);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 22px 42px;
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgba(34, 154, 59, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .mega-download-btn:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 18px 36px rgba(34, 154, 59, 0.65);
+      background: linear-gradient(180deg, #32c750 0%, var(--btn-green-hover) 100%);
+    }
+
+    .mega-download-btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-texts {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .btn-title-ml {
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .btn-title-en {
+      font-size: clamp(1rem, 1.8vw, 1.25rem);
+      font-weight: 600;
+      opacity: 0.95;
+    }
+
+    .download-icon-tray {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    .direct-link-text {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      word-break: break-all;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* നിർദ്ദേശങ്ങൾ (2 കോളങ്ങൾ) */
+    .instructions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 32px;
+      backdrop-filter: blur(10px);
+      position: relative;
+    }
+
+    /* നടുവിലെ വര (Desktop-ൽ മാത്രം) */
+    .instructions-grid::after {
+      content: "";
+      position: absolute;
+      top: 28px;
+      bottom: 28px;
+      left: 50%;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .step-card h2 {
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-number {
+      background: var(--accent-blue);
+      color: #091338;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .step-card p {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+    }
+
+    .sub-steps {
+      list-style: none;
+      padding-left: 8px;
+    }
+
+    .sub-steps li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+      color: #e2e8f0;
+    }
+
+    .sub-steps li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      top: -2px;
+      color: var(--accent-blue);
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    .highlight {
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* മൊബൈൽ, ടാബ്‌ലെറ്റ് റെസ്പോൺസീവ് ഡിസൈൻ */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .graphic-box {
+        max-width: 340px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .instructions-grid {
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+      }
+      .instructions-grid::after {
+        display: none;
+      }
+      .step-card:first-child {
+        padding-bottom: 24px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- ഡൗൺലോഡ് ബട്ടൺ -->
-  <a href="https://github.com/binukallara/Savidya/releases/latest/download/SavidyaTV.apk" 
-     class="apk-download-btn" 
-     download="SavidyaTV.apk">
-    <!-- ഡൗൺലോഡ് ഐക്കൺ -->
-    <svg viewBox="0 0 24 24">
-      <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
-    </svg>
-    Download Savidya TV APK
-  </a>
+  <div class="container">
+    <!-- തലക്കെട്ട് -->
+    <header>
+      <h1>Savidya TV APK ഡൗൺലോഡ് ചെയ്യുക</h1>
+    </header>
+
+    <!-- ഹീറോ സെക്ഷൻ: ഗ്രാഫിക്സ് & വലിയ ഡൗൺലോഡ് ബട്ടൺ -->
+    <section class="hero-grid">
+      
+      <!-- ഇടതുവശത്തെ ഗ്രാഫിക്സ്: ഫോണിൽ നിന്നും ടിവിയിലേക്ക് അയക്കുന്നത് -->
+      <div class="graphic-box" aria-hidden="true">
+        <svg width="200" height="120" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cloud -->
+          <path d="M125 32C125 22.6 117.4 15 108 15C100.3 15 93.8 20.1 91.7 27.1C85.1 27.8 80 33.4 80 40.2C80 47.5 85.9 53.4 93.2 53.4H123.5C130.4 53.4 136 47.8 136 40.9C136 35.1 131.1 30.3 125 32Z" fill="#BAE6FD"/>
+          <path d="M108 24V38M108 38L103 33M108 38L113 33" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          
+          <!-- Mobile Phone -->
+          <rect x="20" y="32" width="46" height="82" rx="8" fill="#1E293B" stroke="#94A3B8" stroke-width="2.5"/>
+          <rect x="25" y="42" width="36" height="58" rx="3" fill="#E0F2FE"/>
+          <rect x="33" y="54" width="20" height="20" rx="4" fill="#229A3B"/>
+          <path d="M43 59V69M43 69L39 65M43 69L47 65" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <rect x="31" y="82" width="24" height="10" rx="5" fill="#0284C7"/>
+          
+          <!-- Transfer Arrow -->
+          <path d="M72 68H105M105 68L97 61M105 68L97 75" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          
+          <!-- Smart TV -->
+          <rect x="115" y="46" width="88" height="56" rx="6" fill="#1E293B" stroke="#94A3B8" stroke-width="2.5"/>
+          <rect x="120" y="51" width="78" height="46" rx="2" fill="#0F172A"/>
+          <rect x="148" y="61" width="22" height="20" rx="4" fill="#229A3B"/>
+          <path d="M159 66V76M159 76L155 72M159 76L163 72" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <path d="M148 102L142 112H176L170 102" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span class="graphic-label">Send Files to TV</span>
+      </div>
+
+      <!-- നടുവിലെ വലിയ ഡൗൺലോഡ് ബട്ടൺ -->
+      <div class="download-center">
+        <a href="https://github.com/binukallara/Savidya/releases/latest/download/SavidyaTV.apk" 
+           class="mega-download-btn" 
+           download="SavidyaTV.apk">
+          <div class="btn-texts">
+            <span class="btn-title-ml">ഡൗൺലോഡ് ചെയ്യുക</span>
+            <span class="btn-title-en">(Download APK)</span>
+          </div>
+          <!-- Download Tray Icon -->
+          <svg class="download-icon-tray" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3V15M12 15L7 10M12 15L17 10" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 17V19C4 20.1046 4.89543 21 6 21H18C19.1046 21 20 20.1046 20 19V17" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <div class="direct-link-text">
+          https://github.com/binukallara/Savidya/releases/latest/download/SavidyaTV.apk
+        </div>
+      </div>
+
+      <!-- വലതുവശത്തെ ഗ്രാഫിക്സ്: ടിവിയിൽ ഇൻസ്റ്റാൾ ചെയ്യുന്നത് -->
+      <div class="graphic-box" aria-hidden="true">
+        <svg width="200" height="120" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cloud -->
+          <path d="M135 28C135 19.7 128.3 13 120 13C113.2 13 107.5 17.5 105.6 23.7C99.8 24.3 95.3 29.2 95.3 35.2C95.3 41.6 100.5 46.8 106.9 46.8H133.6C139.7 46.8 144.6 41.9 144.6 35.8C144.6 30.7 140.3 26.5 135 28Z" fill="#BAE6FD"/>
+          <path d="M120 21V33M120 33L116 29M120 33L124 29" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          
+          <!-- Large TV Screen -->
+          <rect x="65" y="42" width="110" height="66" rx="7" fill="#1E293B" stroke="#94A3B8" stroke-width="2.5"/>
+          <rect x="71" y="48" width="98" height="54" rx="3" fill="#0F172A"/>
+          <rect x="108" y="62" width="24" height="24" rx="5" fill="#229A3B"/>
+          <path d="M120 67V79M120 79L115 74M120 79L125 74" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M105 108L98 118H142L135 108" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- Remote / User Icon -->
+          <circle cx="38" cy="64" r="10" fill="#38BDF8"/>
+          <path d="M22 108C22 93 29 82 38 82C47 82 54 93 54 108" fill="#0284C7"/>
+          <rect x="46" y="76" width="12" height="22" rx="3" fill="#E2E8F0"/>
+        </svg>
+        <span class="graphic-label">Android TV Installation</span>
+      </div>
+
+    </section>
+
+    <!-- ഇൻസ്റ്റാളേഷൻ നിർദ്ദേശങ്ങൾ -->
+    <section class="instructions-grid">
+      
+      <!-- കോളം 1: മൊബൈലിൽ -->
+      <div class="step-card">
+        <h2><span class="step-number">1</span> മൊബൈലിൽ ഡൗൺലോഡ് ചെയ്യാൻ</h2>
+        <p>
+          മൊബൈലിൽ മുകളിലുള്ള <span class="highlight">ഡൗൺലോഡ് ബട്ടണിൽ</span> ക്ലിക്ക് ചെയ്ത് APK ഫയൽ ഡൗൺലോഡ് ചെയ്യുക.
+        </p>
+        <p>
+          തുടർന്ന് Play Store-ൽ നിന്നും ലഭിക്കുന്ന <span class="highlight">Send Files to TV</span> ആപ്പ് വഴി ഈ ഫയൽ ടിവിയിലേക്ക് അയക്കുക.
+        </p>
+      </div>
+
+      <!-- കോളം 2: ടിവിയിൽ -->
+      <div class="step-card">
+        <h2><span class="step-number">2</span> ടിവിയിൽ ഇൻസ്റ്റാൾ ചെയ്യാൻ</h2>
+        <ul class="sub-steps">
+          <li>ടിവിയിൽ <span class="highlight">Send Files to TV</span> ആപ്പ് തുറന്ന് <span class="highlight">Receive</span> മോഡിൽ ഇടുക.</li>
+          <li>ഫയൽ ലഭിച്ച ശേഷം APK തുറന്ന് <span class="highlight">Install</span> ചെയ്യുക (ആദ്യമായി ചെയ്യുമ്പോൾ Settings-ൽ <span class="highlight">Unknown Sources</span> പെർമിഷൻ നൽകുക).</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <footer>
+      <p>Savidya TV • Android TV & Mobile App Distribution</p>
+    </footer>
+  </div>
 
 </body>
 </html>
