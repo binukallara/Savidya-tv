@@ -19,6 +19,9 @@
       --text-main: #ffffff;
       --text-muted: #cbd5e1;
       --accent-blue: #38bdf8;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --warning-border: rgba(245, 158, 11, 0.45);
+      --warning-text: #fde68a;
     }
 
     * {
@@ -36,20 +39,20 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
-      line-height: 1.6;
+      padding: 28px 16px;
+      line-height: 1.65;
     }
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
     }
 
     /* ഹെഡർ */
     header {
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
 
     header h1 {
@@ -65,7 +68,7 @@
       grid-template-columns: 1fr 1.4fr 1fr;
       align-items: center;
       gap: 24px;
-      margin-bottom: 44px;
+      margin-bottom: 36px;
     }
 
     .graphic-box {
@@ -163,10 +166,40 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
+    /* സുരക്ഷാ മുന്നറിയിപ്പ് ബോക്സ് */
+    .security-notice {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: 16px;
+      padding: 18px 24px;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .warning-icon {
+      font-size: 1.6rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .security-notice h3 {
+      color: #fbbf24;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .security-notice p {
+      color: var(--warning-text);
+      font-size: 0.98rem;
+    }
+
     /* നിർദ്ദേശങ്ങൾ (2 കോളങ്ങൾ) */
     .instructions-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1.25fr;
       gap: 32px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -176,72 +209,95 @@
       position: relative;
     }
 
-    /* നടുവിലെ വര (Desktop-ൽ മാത്രം) */
-    .instructions-grid::after {
-      content: "";
-      position: absolute;
-      top: 28px;
-      bottom: 28px;
-      left: 50%;
-      width: 1px;
-      background: rgba(255, 255, 255, 0.2);
+    .step-card {
+      display: flex;
+      flex-direction: column;
     }
 
     .step-card h2 {
-      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      font-size: clamp(1.25rem, 2.2vw, 1.55rem);
       font-weight: 700;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       color: #ffffff;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .step-number {
+    .step-badge {
       background: var(--accent-blue);
       color: #091338;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      padding: 4px 12px;
+      border-radius: 999px;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.85rem;
       flex-shrink: 0;
     }
 
-    .step-card p {
-      font-size: 1.05rem;
-      color: #e2e8f0;
-      margin-bottom: 12px;
-    }
-
-    .sub-steps {
+    .step-list {
       list-style: none;
-      padding-left: 8px;
+      counter-reset: step-counter;
     }
 
-    .sub-steps li {
+    .step-list li {
+      counter-increment: step-counter;
       position: relative;
-      padding-left: 22px;
-      margin-bottom: 10px;
-      font-size: 1.05rem;
+      padding-left: 34px;
+      margin-bottom: 14px;
+      font-size: 1rem;
       color: #e2e8f0;
     }
 
-    .sub-steps li::before {
-      content: "›";
+    .step-list li::before {
+      content: counter(step-counter);
       position: absolute;
       left: 0;
-      top: -2px;
+      top: 2px;
+      width: 24px;
+      height: 24px;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid var(--accent-blue);
       color: var(--accent-blue);
-      font-size: 1.4rem;
-      font-weight: bold;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ടിവി ഓപ്ഷൻ ബോക്സുകൾ */
+    .tv-option-box {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .tv-option-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .option-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .highlight {
       color: #7dd3fc;
+      font-weight: 700;
+    }
+
+    .warn-highlight {
+      color: #fcd34d;
       font-weight: 700;
     }
 
@@ -253,7 +309,7 @@
     }
 
     /* മൊബൈൽ, ടാബ്‌ലെറ്റ് റെസ്പോൺസീവ് ഡിസൈൻ */
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .hero-grid {
         grid-template-columns: 1fr;
       }
@@ -264,14 +320,11 @@
       }
       .instructions-grid {
         grid-template-columns: 1fr;
-        padding: 24px 20px;
+        padding: 24px 18px;
       }
-      .instructions-grid::after {
-        display: none;
-      }
-      .step-card:first-child {
-        padding-bottom: 24px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      .security-notice {
+        flex-direction: column;
+        gap: 8px;
       }
     }
   </style>
@@ -290,28 +343,21 @@
       <!-- ഇടതുവശത്തെ ഗ്രാഫിക്സ്: ഫോണിൽ നിന്നും ടിവിയിലേക്ക് അയക്കുന്നത് -->
       <div class="graphic-box" aria-hidden="true">
         <svg width="200" height="120" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Cloud -->
           <path d="M125 32C125 22.6 117.4 15 108 15C100.3 15 93.8 20.1 91.7 27.1C85.1 27.8 80 33.4 80 40.2C80 47.5 85.9 53.4 93.2 53.4H123.5C130.4 53.4 136 47.8 136 40.9C136 35.1 131.1 30.3 125 32Z" fill="#BAE6FD"/>
           <path d="M108 24V38M108 38L103 33M108 38L113 33" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          
-          <!-- Mobile Phone -->
           <rect x="20" y="32" width="46" height="82" rx="8" fill="#1E293B" stroke="#94A3B8" stroke-width="2.5"/>
           <rect x="25" y="42" width="36" height="58" rx="3" fill="#E0F2FE"/>
           <rect x="33" y="54" width="20" height="20" rx="4" fill="#229A3B"/>
           <path d="M43 59V69M43 69L39 65M43 69L47 65" stroke="white" stroke-width="2" stroke-linecap="round"/>
           <rect x="31" y="82" width="24" height="10" rx="5" fill="#0284C7"/>
-          
-          <!-- Transfer Arrow -->
           <path d="M72 68H105M105 68L97 61M105 68L97 75" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          
-          <!-- Smart TV -->
           <rect x="115" y="46" width="88" height="56" rx="6" fill="#1E293B" stroke="#94A3B8" stroke-width="2.5"/>
           <rect x="120" y="51" width="78" height="46" rx="2" fill="#0F172A"/>
           <rect x="148" y="61" width="22" height="20" rx="4" fill="#229A3B"/>
           <path d="M159 66V76M159 76L155 72M159 76L163 72" stroke="white" stroke-width="2" stroke-linecap="round"/>
           <path d="M148 102L142 112H176L170 102" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
         </svg>
-        <span class="graphic-label">Send Files to TV</span>
+        <span class="graphic-label">Mobile &amp; Smart TV App</span>
       </div>
 
       <!-- നടുവിലെ വലിയ ഡൗൺലോഡ് ബട്ടൺ -->
@@ -323,7 +369,6 @@
             <span class="btn-title-ml">ഡൗൺലോഡ് ചെയ്യുക</span>
             <span class="btn-title-en">(Download APK)</span>
           </div>
-          <!-- Download Tray Icon -->
           <svg class="download-icon-tray" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M12 3V15M12 15L7 10M12 15L17 10" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M4 17V19C4 20.1046 4.89543 21 6 21H18C19.1046 21 20 20.1046 20 19V17" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
@@ -337,18 +382,13 @@
       <!-- വലതുവശത്തെ ഗ്രാഫിക്സ്: ടിവിയിൽ ഇൻസ്റ്റാൾ ചെയ്യുന്നത് -->
       <div class="graphic-box" aria-hidden="true">
         <svg width="200" height="120" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Cloud -->
           <path d="M135 28C135 19.7 128.3 13 120 13C113.2 13 107.5 17.5 105.6 23.7C99.8 24.3 95.3 29.2 95.3 35.2C95.3 41.6 100.5 46.8 106.9 46.8H133.6C139.7 46.8 144.6 41.9 144.6 35.8C144.6 30.7 140.3 26.5 135 28Z" fill="#BAE6FD"/>
           <path d="M120 21V33M120 33L116 29M120 33L124 29" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          
-          <!-- Large TV Screen -->
           <rect x="65" y="42" width="110" height="66" rx="7" fill="#1E293B" stroke="#94A3B8" stroke-width="2.5"/>
           <rect x="71" y="48" width="98" height="54" rx="3" fill="#0F172A"/>
           <rect x="108" y="62" width="24" height="24" rx="5" fill="#229A3B"/>
           <path d="M120 67V79M120 79L115 74M120 79L125 74" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
           <path d="M105 108L98 118H142L135 108" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
-
-          <!-- Remote / User Icon -->
           <circle cx="38" cy="64" r="10" fill="#38BDF8"/>
           <path d="M22 108C22 93 29 82 38 82C47 82 54 93 54 108" fill="#0284C7"/>
           <rect x="46" y="76" width="12" height="22" rx="3" fill="#E2E8F0"/>
@@ -358,33 +398,67 @@
 
     </section>
 
-    <!-- ഇൻസ്റ്റാളേഷൻ നിർദ്ദേശങ്ങൾ -->
-    <section class="instructions-grid">
-      
-      <!-- കോളം 1: മൊബൈലിൽ -->
-      <div class="step-card">
-        <h2><span class="step-number">1</span> മൊബൈലിൽ ഡൗൺലോഡ് ചെയ്യാൻ</h2>
+    <!-- Play Store-ന് പുറത്തുനിന്ന് ഡൗൺലോഡ് ചെയ്യുമ്പോഴുള്ള സുരക്ഷാ മുന്നറിയിപ്പ് -->
+    <section class="security-notice">
+      <div class="warning-icon">⚠️</div>
+      <div>
+        <h3>പ്രത്യേക ശ്രദ്ധയ്ക്ക് (Play Store-ന് പുറത്തുനിന്നുള്ള APK ഇൻസ്റ്റാളേഷൻ)</h3>
         <p>
-          മൊബൈലിൽ മുകളിലുള്ള <span class="highlight">ഡൗൺലോഡ് ബട്ടണിൽ</span> ക്ലിക്ക് ചെയ്ത് APK ഫയൽ ഡൗൺലോഡ് ചെയ്യുക.
-        </p>
-        <p>
-          തുടർന്ന് Play Store-ൽ നിന്നും ലഭിക്കുന്ന <span class="highlight">Send Files to TV</span> ആപ്പ് വഴി ഈ ഫയൽ ടിവിയിലേക്ക് അയക്കുക.
+          Google Play Store-ന് പുറത്തുനിന്ന് നേരിട്ട് APK ഫയൽ ഡൗൺലോഡ് ചെയ്യുന്നതിനാൽ, ഡൗൺലോഡ് ചെയ്യുമ്പോൾ 
+          <span class="warn-highlight">"File might be harmful"</span> എന്ന മുന്നറിയിപ്പ് കാണിച്ചേക്കാം. ഇത് സാധാരണയുള്ള സുരക്ഷാ സന്ദേശം മാത്രമാണ്; ഭയപ്പെടേണ്ടതില്ല, 
+          <span class="warn-highlight">"Download anyway"</span> എന്നതിൽ ക്ലിക്ക് ചെയ്ത് മുന്നോട്ട് പോവുക. അതുപോലെ ഇൻസ്റ്റാൾ ചെയ്യുമ്പോൾ 
+          <span class="warn-highlight">"Install unknown apps"</span> എന്ന പെർമിഷൻ അനുവദിച്ചു (Allow) നൽകേണ്ടതാണ്.
         </p>
       </div>
+    </section>
 
-      <!-- കോളം 2: ടിവിയിൽ -->
+    <!-- ഇൻസ്റ്റാളേഷൻ നിർദ്ദേശങ്ങൾ (മൊബൈലും ടിവിയും വ്യത്യസ്തമായി) -->
+    <section class="instructions-grid">
+      
+      <!-- ഭാഗം 1: മൊബൈലിൽ ഇൻസ്റ്റാൾ ചെയ്യാൻ -->
       <div class="step-card">
-        <h2><span class="step-number">2</span> ടിവിയിൽ ഇൻസ്റ്റാൾ ചെയ്യാൻ</h2>
-        <ul class="sub-steps">
-          <li>ടിവിയിൽ <span class="highlight">Send Files to TV</span> ആപ്പ് തുറന്ന് <span class="highlight">Receive</span> മോഡിൽ ഇടുക.</li>
-          <li>ഫയൽ ലഭിച്ച ശേഷം APK തുറന്ന് <span class="highlight">Install</span> ചെയ്യുക (ആദ്യമായി ചെയ്യുമ്പോൾ Settings-ൽ <span class="highlight">Unknown Sources</span> പെർമിഷൻ നൽകുക).</li>
-        </ul>
+        <h2><span class="step-badge">MOBILE</span> മൊബൈൽ ഫോണിൽ ഇൻസ്റ്റാൾ ചെയ്യാൻ</h2>
+        <ol class="step-list">
+          <li>മുകളിൽ കാണുന്ന പച്ച നിറത്തിലുള്ള <span class="highlight">ഡൗൺലോഡ് ബട്ടണിൽ</span> ക്ലിക്ക് ചെയ്യുക.</li>
+          <li>ബ്രൗസറിൽ വരുന്ന മുന്നറിയിപ്പ് സന്ദേശത്തിൽ <span class="highlight">Download anyway</span> ക്ലിക്ക് ചെയ്ത് <span class="highlight">SavidyaTV.apk</span> ഫയൽ ഡൗൺലോഡ് പൂർത്തിയാക്കുക.</li>
+          <li>ഡൗൺലോഡ് പൂർത്തിയായ ശേഷം നോട്ടിഫിക്കേഷനിലോ ഫോണിന്റെ <span class="highlight">Downloads / File Manager</span> ഫോൾഡറിലോ പോയി <span class="highlight">SavidyaTV.apk</span> ഫയലിൽ ക്ലിക്ക് ചെയ്യുക.</li>
+          <li>ആദ്യമായാണ് ഇൻസ്റ്റാൾ ചെയ്യുന്നതെങ്കിൽ <span class="highlight">Settings &gt; Allow from this source (Install unknown apps)</span> എന്ന ഓപ്ഷൻ ഓൺ ചെയ്തു നൽകുക.</li>
+          <li>തുടർന്ന് വരുന്ന സ്ക്രീനിൽ <span class="highlight">Install</span> ക്ലിക്ക് ചെയ്യുക. ഇൻസ്റ്റാളേഷൻ പൂർത്തിയാകുമ്പോൾ <span class="highlight">Open</span> അമർത്തി ആപ്പ് ഉപയോഗിക്കാം.</li>
+        </ol>
+      </div>
+
+      <!-- ഭാഗം 2: ടിവിയിൽ ഇൻസ്റ്റാൾ ചെയ്യാൻ (രണ്ട് രീതികൾ) -->
+      <div class="step-card">
+        <h2><span class="step-badge">ANDROID TV</span> ടിവിയിൽ ഇൻസ്റ്റാൾ ചെയ്യാൻ</h2>
+        
+        <!-- ഓപ്ഷൻ A: Send Files to TV വഴി -->
+        <div class="tv-option-box">
+          <div class="option-title">രീതി 1: Send Files to TV ആപ്പ് വഴി (വയർലെസ് ആയി)</div>
+          <ol class="step-list">
+            <li>മുകളിൽ നൽകിയ ബട്ടൺ വഴി <span class="highlight">SavidyaTV.apk</span> ആദ്യം നിങ്ങളുടെ മൊബൈൽ ഫോണിലേക്ക് ഡൗൺലോഡ് ചെയ്യുക.</li>
+            <li>ഫോണിലെയും ടിവിയിലെയും Play Store-ൽ നിന്നും <span class="highlight">Send Files to TV</span> ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക (രണ്ട് ഉപകരണങ്ങളും ഒരേ Wi-Fi / ഹോട്ട്‌സ്‌പോട്ടിൽ കണക്റ്റ് ചെയ്യണം).</li>
+            <li>ടിവിയിൽ ആപ്പ് തുറന്ന് <span class="highlight">RECEIVE</span> ക്ലിക്ക് ചെയ്യുക. ഫോണിൽ ആപ്പ് തുറന്ന് <span class="highlight">SEND</span> ക്ലിക്ക് ചെയ്ത് <span class="highlight">Downloads</span> ഫോൾഡറിലുള്ള <span class="highlight">SavidyaTV.apk</span> തിരഞ്ഞെടുത്ത് ടിവിയിലേക്ക് അയക്കുക.</li>
+            <li>ടിവിയിൽ ഫയൽ ലഭിച്ച ശേഷം അതിൽ ക്ലിക്ക് ചെയ്ത് <span class="highlight">Open &gt; Install</span> നൽകുക (ആവശ്യമെങ്കിൽ Settings-ൽ <span class="highlight">Install unknown apps</span> പെർമിഷൻ ഓൺ ചെയ്യുക).</li>
+          </ol>
+        </div>
+
+        <!-- ഓപ്ഷൻ B: USB പെൻഡ്രൈവ് വഴി -->
+        <div class="tv-option-box">
+          <div class="option-title">രീതി 2: USB പെൻഡ്രൈവ് (Pendrive) വഴി</div>
+          <ol class="step-list">
+            <li>മുകളിലുള്ള ഡൗൺലോഡ് ബട്ടൺ വഴി <span class="highlight">SavidyaTV.apk</span> ഫയൽ ഡൗൺലോഡ് ചെയ്ത് നിങ്ങളുടെ <span class="highlight">USB പെൻഡ്രൈവിലേക്ക്</span> കോപ്പി ചെയ്യുക.</li>
+            <li>ഈ പെൻഡ്രൈവ് ടിവിയുടെ USB പോർട്ടിൽ കണക്റ്റ് ചെയ്യുക.</li>
+            <li>ടിവിയിലെ <span class="highlight">File Manager</span> (അല്ലെങ്കിൽ TV File Commander / FX File Explorer) തുറന്ന് പെൻഡ്രൈവ് തിരഞ്ഞെടുക്കുക.</li>
+            <li>അതിലുള്ള <span class="highlight">SavidyaTV.apk</span> ഫയലിൽ ക്ലിക്ക് ചെയ്ത് <span class="highlight">Install</span> അമർത്തുക (ആദ്യമായി ചെയ്യുമ്പോൾ File Manager-ന് <span class="highlight">Install unknown apps</span> പെർമിഷൻ ഓൺ ചെയ്തു നൽകുക).</li>
+          </ol>
+        </div>
+
       </div>
 
     </section>
 
     <footer>
-      <p>Savidya TV • Android TV & Mobile App Distribution</p>
+      <p>Savidya TV • Android TV &amp; Mobile App Distribution</p>
     </footer>
   </div>
 
